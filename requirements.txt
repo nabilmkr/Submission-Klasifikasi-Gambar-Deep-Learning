@@ -1,0 +1,5 @@
+kaggle==2.0.0
+matplotlib==3.10.8
+numpy==2.4.4
+tensorflow==2.19.0
+tensorflowjs==4.22.0
