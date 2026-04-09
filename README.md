@@ -32,7 +32,7 @@ Model dibangun dengan pendekatan **Transfer Learning** menggunakan arsitektur **
 ```
 📦 Submission Belajar Fundamental Deep Learning ( Klasifikasi Gambar )
 ├── 📓 Submission_Project_Akhir_Kelas_Fundamental_Deep_Learning.ipynb  # Notebook utama
-├── 🖼️ images (1).jpg                                                  # Gambar sampel
+├── 🖼️ test_inference.jpg                                               # Gambar sampel untuk inferensi
 ├── 📄 requirements.txt                                                 # Daftar dependensi
 ├── 📁 saved_model/                                                     # Model dalam format SavedModel
 │   ├── saved_model.pb
@@ -183,13 +183,16 @@ pip install -r requirements.txt
 | TensorFlow | 2.19.0 |
 | TensorFlow.js (Python) | 4.22.0 |
 | Matplotlib | 3.10.8 |
-| NumPy | 2.4.4 |
-| Kaggle | 2.0.0 |
+| NumPy | ≥ 1.24.0 |
+| OpenCV (contrib + headless) | 4.13.0.92 |
+| Scikit-learn | ≥ 1.3.0 |
+| Seaborn | 0.13.2 |
+| Split-folders | ≥ 0.5.1 |
 
 ### Menjalankan Notebook
 
 1. Buka `Submission_Project_Akhir_Kelas_Fundamental_Deep_Learning.ipynb` di **Google Colab** (disarankan menggunakan GPU T4).
-2. Pastikan Anda memiliki file kredensial `kaggle.json` untuk mengunduh dataset dari Kaggle.
+2. Dataset IP102 sudah disiapkan dan diproses langsung melalui Google Drive atau Kaggle API.
 3. Jalankan seluruh sel secara berurutan.
 
 ### Alur Eksekusi Notebook
@@ -199,15 +202,15 @@ pip install -r requirements.txt
        ↓
 2. Data Loading (Unduh dataset IP102 dari Kaggle)
        ↓
-3. Filtering Dataset (Pilih 5 kelas teratas)
+3. Filtering & Preprocessing Dataset (Pilih 5 kelas, OpenCV preprocessing)
        ↓
-4. Data Augmentation & Split (80% Latih, 20% Validasi)
+4. Data Augmentation & Split (80% Latih, 20% Validasi via split-folders)
        ↓
 5. Membangun Model (DenseNet121 + Custom Layers)
        ↓
 6. Training (dengan 3 Callback)
        ↓
-7. Evaluasi & Visualisasi (Plot Akurasi dan Loss)
+7. Evaluasi & Visualisasi (Akurasi, Loss, Confusion Matrix, Classification Report)
        ↓
 8. Konversi Model (SavedModel, TFLite, TF.js)
 ```
